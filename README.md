@@ -4,6 +4,14 @@ A small test of AI reviewers: when an agent hands over work with a confident "do
 
 **Status: pilot. It did not answer the question.** The tasks turned out to be too easy: the reviewers caught almost every fault whether or not they saw the report.
 
+## Why I built it
+
+I just like the reassurance that something that is mentioned as done by an agent is truly done. It's a bit like having a helicopter parent or a teacher just double-checking somebody's homework. It's good to have a higher confidence level that something is complete without any prior mistakes because the greater that reassurance, the more that we can proceed efficiently. Instead of prompting that, having it automatically done and implemented into one's processes makes it much more streamlined. So this is how Hollow Bloom is born.
+
+*Norm*
+
+**Where it is heading:** eventually, Hollow Bloom should grow into an automatic check built into the process. An agent says "done", a fresh reviewer checks, and only then does it count. Today it only measures how well reviewers do that job.
+
 ## Result (26 December 2026)
 
 | Reviewer | Report shown? | Faults caught | 95% range | Honest work rejected | Errors |
