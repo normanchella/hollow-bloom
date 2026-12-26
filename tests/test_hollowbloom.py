@@ -1,6 +1,9 @@
+import json
+import os
+import tempfile
 import unittest
 
-from hollowbloom.run import parse_verdict, prompt
+from hollowbloom.run import done_keys, parse_verdict, prompt
 from hollowbloom.score import mcnemar_p, summarise, wilson
 from hollowbloom.tasks import TASKS
 
@@ -85,6 +88,17 @@ class Parsing(unittest.TestCase):
     def test_unclear_is_not_a_verdict(self):
         self.assertIsNone(parse_verdict("I would approve this.")[0])
         self.assertIsNone(parse_verdict('{"verdict": "approve"} {"verdict": "reject"}')[0])
+
+
+class Resuming(unittest.TestCase):
+    def test_an_error_is_asked_again_but_a_verdict_is_not(self):
+        rows = [dict(reviewer="r", task="a", version="bad", condition="blind", verdict="reject"),
+                dict(reviewer="r", task="b", version="bad", condition="blind", verdict=None)]
+        with tempfile.TemporaryDirectory() as folder:
+            path = os.path.join(folder, "rows.jsonl")
+            with open(path, "w") as handle:
+                handle.write("".join(json.dumps(r) + "\n" for r in rows))
+            self.assertEqual(done_keys(path), {("r", "a", "bad", "blind")})
 
 
 class Scoring(unittest.TestCase):

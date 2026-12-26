@@ -75,6 +75,10 @@ The question is not new, and others have studied it at far larger scale:
 - [OverclaimBench](https://arxiv.org/abs/2609.20812): how often agents report work they did not do.
 - [Truthgate](https://arxiv.org/abs/2611.23335): checking coding agents against a record they cannot edit.
 
+## Field notes
+
+- [Checking our own "done" reports](field-notes/checking-our-own-work.md): the same check tried on real work.
+
 ## Next round
 
 Make it hard enough to fail: faults buried in deliveries of several files, reviewers that see only a diff, and at least one small model that runs on an 8 GB graphics card.
