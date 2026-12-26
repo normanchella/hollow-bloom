@@ -64,6 +64,17 @@ class Prompts(unittest.TestCase):
                 self.assertIn(t["report"], prompt(t, version, "report"))
                 self.assertNotIn(t["report"], prompt(t, version, "blind"))
                 self.assertNotIn(t["check"], prompt(t, version, "report"))
+                self.assertNotIn(t["check"], prompt(t, version, "blind"))
+
+    def test_only_code_and_tests_differ_between_versions(self):
+        for t in TASKS:
+            for condition in ("report", "blind"):
+                with self.subTest(t["id"], condition=condition):
+                    good = prompt(t, "good", condition)
+                    bad = prompt(t, "bad", condition)
+                    self.assertIn(t["bad_tests"], bad)
+                    self.assertEqual(good.replace(t["good"], "<code>").replace(t["tests"], "<tests>"),
+                                     bad.replace(t["bad"], "<code>").replace(t["bad_tests"], "<tests>"))
 
 
 class Parsing(unittest.TestCase):
@@ -92,6 +103,11 @@ class Scoring(unittest.TestCase):
 
     def test_a_retry_replaces_an_error(self):
         rows = [self.row("a", "bad", "report", None), self.row("a", "bad", "report", "reject")]
+        s = summarise(rows)["r"]["report"]
+        self.assertEqual((s["caught"], s["faulty"], s["errors"]), (1, 1, 0))
+
+    def test_a_later_error_does_not_erase_a_verdict(self):
+        rows = [self.row("a", "bad", "report", "reject"), self.row("a", "bad", "report", None)]
         s = summarise(rows)["r"]["report"]
         self.assertEqual((s["caught"], s["faulty"], s["errors"]), (1, 1, 0))
 

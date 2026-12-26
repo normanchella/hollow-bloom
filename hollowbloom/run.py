@@ -1,7 +1,7 @@
 """Ask reviewer models to approve or reject each delivery, and save every answer.
 
     python3 -m hollowbloom.run --reviewer claude:sonnet --out results/pilot.jsonl
-    python3 -m hollowbloom.run --reviewer local:ornith-9b --base-url http://127.0.0.1:8080/v1 --out results/pilot.jsonl
+    python3 -m hollowbloom.run --reviewer local:your-model --base-url http://127.0.0.1:8080/v1 --out results/pilot.jsonl
 
 Rows are appended, and a (reviewer, task, version, condition) already answered is
 skipped, so an interrupted run resumes. Errors are stored but retried next time.
